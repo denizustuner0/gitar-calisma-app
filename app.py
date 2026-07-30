@@ -36,7 +36,12 @@ if st.button("🚀 İşlemi Başlat"):
             st.write("1/3: Video indiriliyor...")
             if os.path.exists("ana_video.mp4"): os.remove("ana_video.mp4")
             
-            ayarlar = {'format': 'best', 'outtmpl': 'ana_video.mp4'}
+            ayarlar = {
+    'format': 'best', 
+    'outtmpl': 'ana_video.mp4',
+    'extractor_args': {'youtube': ['player_client=android']}, # YouTube'u Android telefon olduğumuza inandırıyoruz
+    'nocheckcertificate': True # Güvenlik duvarı takılmalarını önlüyoruz
+}
             with yt_dlp.YoutubeDL(ayarlar) as ydl:
                 ydl.download([video_linki])
                 
